@@ -37,111 +37,135 @@
 
   /* Dropdown styling */
   .pagination form {
-      display: inline-block;
+    display: inline-block;
   }
 
   .pagination select {
-      padding: 5px;
-      font-size: 20px;
-      border: 1px solid #ccc;
-      border-radius: 3px;
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'><path d='M7 10l5 5 5-5H7z'/></svg>");
-      background-repeat: no-repeat;
-      background-position: right 0px center;
-      background-size: 25px;
-      cursor: pointer;
-      width: 70px;
-      height: 35px
+    padding: 5px;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'><path d='M7 10l5 5 5-5H7z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0px center;
+    background-size: 25px;
+    cursor: pointer;
+    width: 70px;
+    height: 35px
   }
 
   .pagination select:focus {
-      outline: none;
-      border-color: #007bff;
-      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
   }
 
   .pagination noscript input[type="submit"] {
-      display: none;
+    display: none;
   }
 
   .collapsible::after {
-      content: "\25BC"; /* Unicode for downward-pointing triangle */
-      position: absolute;
-      top: 50%;
-      right: 10px; /* Adjust icon position as needed */
-      transform: translateY(-50%);
+    content: "\25BC"; /* Unicode for downward-pointing triangle */
+    position: absolute;
+    top: 50%;
+    right: 10px; /* Adjust icon position as needed */
+    transform: translateY(-50%);
   }
 
   .collapsible {
-      background-color: #131844;  /*#f1f1f1*/
-      color: #fff;                /**#333 */
-      cursor: pointer;
-      padding: 18px;
-      width: 100%;
-      border: none;
-      text-align: left;
-      outline: none;
-      font-size: 16px;
-      transition: background-color 0.4s;
-      font-weight: bold;
+    background-color: #131844;  /*#f1f1f1*/
+    color: #fff;                /**#333 */
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: background-color 0.4s;
+    font-weight: bold;
   }
+
   .active, .collapsible:hover {
-    /* background-color: #ccc; */
-    /* background-color: #131844; */
-    /* color: #fff; */
-    /* font-weight: bold; */
+    /* background-color: #ccc;
+    background-color: #131844;
+    color: #fff;
+    font-weight: bold; */
   }
+
   .card-content {
-      padding: 0 18px;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease-out;
-      margin-top: 10px;
+    padding: 0 18px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    margin-top: 10px;
   }
+
   .card-content input[type="submit"] {
-      width: auto;
-      cursor: pointer;
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      padding: 10px 24px;
-      text-decoration: none;
-      margin-top: 10px;
-      display: inline-block;
-      font-size: 16px;
-      transition-duration: 0.4s;
+    width: auto;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 24px;
+    text-decoration: none;
+    margin-top: 10px;
+    display: inline-block;
+    font-size: 16px;
+    transition-duration: 0.4s;
   }
+
   .card-content input[type="submit"]:hover {
-      background-color: #45a049;
+    background-color: #45a049;
   }
+
   .card-content form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
+
   .card-content label {
-      grid-column: 1;
+    grid-column: 1;
   }
+
   .card-content input[type="text"],
   .card-content input[type="email"],
   .card-content input[type="tel"],
   .card-content input[type="date"],
   .card-content select {
-      grid-column: 2;
-      width: calc(100% - 10px); /* Adjust width as needed */
+    grid-column: 2;
+    width: calc(100% - 10px); /* Adjust width as needed */
   }
+
   div#wpbody-content {
     overflow: scroll;
     padding-top: 20px
   }
+
   div#wpbody-content::-webkit-scrollbar {
     display: none;
   }
 
+  td div .wa-refund-tooltip{
+    width: 300px;
+    text-align: left !important;
+  }
+
+  div .referral-report-table p {
+    margin-bottom: 0 !important;
+  }
+
+  p.wa-payment-status:hover {
+    background: #868686;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
   .stripe-pay-btn{
     border: 0px;
     background-color: green;
@@ -149,7 +173,13 @@
     font-weight: 600;
   }
 
-  /* Fixed the table column width of the referral-report page */
+  #card-btn{
+    border: 0px;
+    background-color: #131844;
+    color: white;
+    font-weight: 600;
+  }
+/* Fixed the table column width of the referral-report page */
   body .wa-referrals-table table th {
     min-width: 130px;
   }
@@ -185,77 +215,92 @@
     background-color: rgba(0, 0, 0, .5);
     -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, .5);
   }
+@media screen and (max-width:900px){
+  .wa-referrals-table table thead{
+    display: none;
+  }
+  .wa-referrals-table table tbody tr td{
+    display: block;
+    position: relative;
+    text-align: right;
+
+  }
+  .wa-referrals-table table tbody tr td:before{
+    content: attr(data-th) ":";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+  body .wa-referrals-table td,
+  body .wa-referrals-table td.name {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    text-align:right;
+  }
+  body div.referral-report button {
+    width: 200px;
+    height: 38px;
+  }
+  .referral-report-table table tbody tr td:first-child #tooltip {
+    display: none;
+  }
+}
 </style>
 <div aria-live="polite" aria-atomic="true" style="position: relative; min-height: 200px;">
   <div id="toast-container"></div>
-  <div class="wpbody-wrapper change-first-section wa-page-bg">
-    <?php
-    do_action('left_side_menu');
-    ?>
-  <div id='wpbody-content' class="wpbody-content">
-    <?php // echo $advance_search_error; ?>    
-    <button class="collapsible">Advanced Search</button>
+  <div class="cs-db-div change-first-section wa-page-bg">
+    <?php do_action('left_side_menu'); ?>
+    <div id='wpbody-content' class="wpbody-content">
+    <?php // echo $advance_search_error; ?>
+    <button class="collapsible">Advance Search</button>
     <div class="card-content">
       <form action="" method="get">
           <label for="first_name">First Name:</label>
-          <input type="text" id="first_name" name="as_first_name" placeholder="First Name" value="<?php echo (isset($_GET['as_first_name'])) ? $_GET['as_first_name'] : '';?>">
+          <input type="text" id="first_name" name="as_first_name" placeholder="First Name">
           
           <label for="last_name">Last Name:</label>
-          <input type="text" id="last_name" name="as_last_name" placeholder="Last Name" value="<?php echo (isset($_GET['as_last_name'])) ? $_GET['as_last_name'] : '';?>">
+          <input type="text" id="last_name" name="as_last_name" placeholder="Last Name">
           
           <label for="dob">DOB:</label>
-          <input type="date" id="dob" name="as_dob" placeholder="Date of Birth" value="<?php echo (isset($_GET['as_dob'])) ? $_GET['as_dob'] : '';?>">
+          <input type="date" id="dob" name="as_dob" placeholder="Date of Birth">
           
           <label for="mobile">Mobile:</label>
-          <input type="tel" id="mobile" name="as_mobile" placeholder="Mobile" value="<?php echo (isset($_GET['as_mobile'])) ? $_GET['as_mobile'] : '';?>">
+          <input type="tel" id="mobile" name="as_mobile" placeholder="Mobile">
           
           <label for="booking_status">Booking Status:</label>
           <select id="booking_status" name="as_booking_status">
-          <option value="">Select</option>
-            <?php foreach(["Booked", "Not Booked"] as $bookingStatus) { ?>
-              <option value="<?php echo $bookingStatus; ?>" <?php echo (!empty($_GET['as_booking_status']) && $bookingStatus == $_GET['as_booking_status']) ? 'selected' : ''; ?> ><?php echo $bookingStatus; ?></option>
-            <?php } ?>
+              <option value=""></option>
+              <option value="Booked">Booked</option>
+              <option value="Not Booked">Not Booked</option>
           </select>
           
           <label for="referral_status">Referral Status:</label>
           <select id="referral_status" name="as_referral_status">
-          <option value="">Select Referral Status</option>
-            <?php foreach(["Requested", "Accepted", "Rejected"] as $refralStaus) { ?>
-              <option value="<?php echo $refralStaus; ?>" <?php echo (!empty($_GET['as_referral_status']) && $refralStaus == $_GET['as_referral_status']) ? 'selected' : ''; ?> ><?php echo $refralStaus; ?></option>
-            <?php } ?>
+              <option value=""></option>
+              <option value="Requested">Requested</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
           </select>
           
           <label for="payment_status">Payment Status:</label>
           <select id="payment_status" name="as_payment_status">
-          <option value="">Select Payment</option>
-            <?php foreach(["Paid", "Refunded", "Failed"] as $paymentStatus) { ?>
-              <option value="<?php echo $paymentStatus; ?>" <?php echo (!empty($_GET['as_payment_status']) && $paymentStatus == $_GET['as_payment_status']) ? 'selected' : ''; ?> ><?php echo $paymentStatus; ?></option>
-            <?php } ?>
+              <option value=""></option>
+              <option value="Paid">Paid</option>
+              <option value="Refunded">Refunded</option>
+              <option value="Failed">Failed</option>
           </select>
           
           <label for="payment_date">Payment Date:</label>
-          <input type="date" id="payment_date" name="as_payment_date" placeholder="Payment Date" value="<?php echo (isset($_GET['as_payment_date'])) ? $_GET['as_payment_date'] : '';?>">
+          <input type="date" id="payment_date" name="as_payment_date" placeholder="Payment Date">
           
           <label for="case_type">Case Type:</label>
-          <select name="as_case_type" id="case_type" >
-          <option value="">Select Case Type</option>
-            <?php foreach(["Adolescent", "Complex", "Standard"] as $caseType) { ?>
-            <option value="<?php echo $caseType; ?>" <?php echo (!empty($_GET['as_case_type']) && $caseType == $_GET['as_case_type']) ? 'Selected case type ' : ''; ?> ><?php echo $caseType; ?></option>
-            <?php } ?>
-          </select>  
+          <input type="text" id="case_type" name="as_case_type" placeholder="Case Type">
+          
           <label for="assignee">Assignee:</label>
-          <select name="as_assignee" id="doctor">
-          <option value="">Select Assignee</option>
-            <?php
-            $drEntries = WAPsychiatryClinic::get_total_doctors_entries();
-            foreach ($drEntries as $dEntry) {
-            ?>
-            <option value="<?php echo $dEntry['4']; ?>" 
-            <?php echo (!empty($_GET['as_assignee'])) && $dEntry['4'] == str_replace("+","",$_GET['as_assignee']) ? 'selected' : ''; ?>><?php echo $dEntry['4']; ?></option>
-            <?php
-            }
-            ?>
-          </select>
+          <input type="text" id="assignee" name="as_assignee" placeholder="Assignee">
+          
           <input type="submit" value="Submit" name="advance-patient-search">
       </form>
     </div>
@@ -275,19 +320,17 @@
             });
         }
     </script>
+
     <div class="search-wrap">
-      <div style="width: 100%;">
-              <a href="<?= home_url("wp-admin/admin.php?page=receptionist-dashboard") ?>" class="cs-dasboard-link"><span class="menu-text">← Back</span></a>
-      </div>
-      <div class="cs-db-div left-space">
-        <form id="csv-search-form" class="cs_search_form" method="get" action="">
+      <div class="forms-wrapper">
+        <form id="search-form" method="get" action="">
           <div class="form-group">
             <?php
               $dFromFeilds = self::$forms['pdf_form']['fields'];
                 ?>
                   <label for="search-category">Doctors:</label>
                   <select name="doctor" id="search-category">
-                    <?php  if(in_array('administrator', $currentUserRole) || in_array('admin_receptionist', $currentUserRole) || in_array('receptionist', $currentUserRole)) { ?>
+                    <?php if(in_array('administrator', $currentUserRole) || in_array('admin_receptionist', $currentUserRole) || $currentUserName === 'Dr Test') { ?>
                     <option value="">Show all</option>
                     <?php } ?>
                     <?php
@@ -334,7 +377,7 @@
             
             <div class="input-field form-group">
             <label for="patient-search"> Search Patient Name/Email:</label>
-            <input type="text" name="patient-val" class="patient-search-field" placeholder="Search Patient" value="<?php echo $_REQUEST['patient-val']; ?>">
+            <input type="text" name="patient-val" class="patient-search-field" placeholder="Search Patient" value="<?php echo isset($_REQUEST['patient-val']) ? $_REQUEST['patient-val']: ''; ?>">
           </div>
 
           <div class="form-group search-button">
@@ -393,6 +436,9 @@
                         $url = add_query_arg(array('sort' => $direction, 'column' => 'payment_date'), $url);
                         $column = "<a style='color:white; display:flex;' href='".$url."'>$column $iconSrc</a>";
                       break;
+                      case "PAYMENT STATUS":
+                        $column = $column.'<div id="tooltip"> <img width="20px" style="margin-left:5px" src="'.get_home_url().'/wp-content/uploads/2023/11/help-2.png" alt=""><span class="tooltip-text heading-ttip">Click the payment status to view detailed patient payment information.</span></div>';
+                      break;
                       case "RESEND PAYMENT REQUEST":
                         $column = $column.'<div id="tooltip"> <img width="20px" style="margin-left:5px" src="'.get_home_url().'/wp-content/uploads/2023/11/help-2.png" alt=""><span class="tooltip-text heading-ttip">Use this button to resend the payment link email to the patient.</span></div>';
                       break;
@@ -420,7 +466,7 @@
                 ?>
               </tr>
             </thead>
-            <tbody>
+            <r>
               <?php
 
                 function calculateAge($dob) {
@@ -435,9 +481,9 @@
                   foreach ($remainingEntries as $e) {
                     $dob = calculateAge($e[$lFormFields['dob']]);
                     $mobileNumber = $this->formatMobileNo($e[$lFormFields['mobile']]);
-                    $pForm = $this->forms['payment_form'];
+                    $pForm = WAPsychiatryClinic::$forms['payment_form'];
                     $pFormID = $pForm['id'];
-                    $pFormFields = $pForms['payment_form']['fields'];
+                    $pFormFields = $pForm['fields'];
                     $id  = $e['id'];
                     $parentId = $e[$lFormFields['parent_id']];
                     ## Parent entry
@@ -463,6 +509,9 @@
                           $value = $start = $end = "";
                           $i = $j = "";
                           switch ($column) {
+                            // case "name":
+                            //   $value = "<p>".$e[$lFormFields['first_name']] . ' ' . $e[$lFormFields['last_name']]."</p>";
+                            // break;
                             case "name" :
                               $value = '<p class="wa-patient-name"> <span>' . ucwords( strtolower( $e[$lFormFields['first_name']] . ' ' . $e[$lFormFields['last_name']] ) ) . '</span> <img style="margin-top: 7px; margin-left: 5px; height:15px;" src="'.get_home_url().'/wp-content/uploads/2023/11/view1.png" alt=""><p>';
                               $tipText = !empty($e[$lFormFields['report_notes']]) ? $e[$lFormFields['report_notes']] : "Add Notes Here.";
@@ -498,9 +547,20 @@
                               if ($referral_status) {
                                 $totalAccepted++;
                                 $value = $e[$lFormFields['payment_status']];
+                                // if($value == "Paid"){
+                                //   $data = $this->fetchStripeDetails($e);
+                                  
+                                //   $value = '<p class="wa-payment-status" data-id="'.htmlspecialchars(json_encode($data), ENT_QUOTES, 'UTF-8').'" data-action="render_referral_payment_details"> <span>' . $value . '</span> <p>';
+                                //   ob_start();
+                                     ?>
+                                     <!-- <div class="wa-modal-overlay referrals-payment-details" id="waModalOverlay">
+                                     </div> -->
+                                     <?php
+                                //   $end .= ob_get_clean();
+                                // }
                                 if (!empty($value)) {
                                   if($value == 'Refunded'){
-                                    $refundForm = $this->forms['refund_form'];
+                                    $refundForm = self::$forms['refund_form'];
                                     $refundFormFields = $refundForm['fields'];
                                     $args = array(
                                       'status' => 'active',
@@ -514,11 +574,13 @@
                                     $refund_entries = GFAPI::get_entries($refundForm['id'] , $args);
                                     if(!empty($refund_entries)){
                                         $start = '<div id="tooltip">';
-                                        $end = '<span class="tooltip-text cs-tooltip">Staff Initiated : '.$refund_entries[0][$refundFormFields['staff_initiated']].' <br> Refund Reason : '.$refund_entries[0][$refundFormFields['refund_reason']].'</span>
+                                        $end = '<span class="tooltip-text cs-tooltip wa-refund-tooltip ">Staff Initiated : '.$refund_entries[0][$refundFormFields['staff_initiated']].' <br> Refund Reason : '.$refund_entries[0][$refundFormFields['refund_reason']].'</span>
                                         </div>';
                                       }
                                   }
-                                } 
+                                } else{
+                                  $value = "Awaiting Deposit";
+                                }
                                 if ($value == 'No') {
                                   $value = "Awaiting Deposit";
                                 }
@@ -531,7 +593,7 @@
                             case "paid_amount" :
                               if ($payment_status) {
                                 $fee   = 200;
-                                $total = $total + $fee;
+                                $total = $total + $fee; 
                                 $value = "$".$fee;
                               }
                             break;
@@ -545,7 +607,7 @@
                             break;
                             case "referral_letter" :
                               $upload_dir = wp_upload_dir();
-                              $file_url = $e[$lFormFields[strtolower($column)]];                        
+                              $file_url = $e[$lFormFields[strtolower($column)]];
                               $parsed_url = parse_url($file_url);
                               $file_path = str_replace($upload_dir['baseurl'], $upload_dir['basedir'], $file_url);
                               if (file_exists($file_path)) {
@@ -576,11 +638,11 @@
                                   $style = "cursor:pointer;";
                                 }else {
                                   $disabled = "disabled";
-                                  $style = "opacity:0.5; pointer-events: none;";
+                                  $style = "opacity:0.5;";
                                 }
                                 if(gform_get_meta($id, 'hard_deleted_pdf')){
                                   $disabled = "disabled";
-                                  $style = "opacity:0.5; pointer-events: none;";
+                                  $style = "opacity:0.5;";
                                 }
                                 $class = (str_replace(" ","-", strtolower($value)));
                                 $start = "<a href='' data-id='".$id."' data-status='".$value."' data-action='book_the_entry'><button style='$style' $disabled class='booking-status $class' title='Click here to change the appointment status'>";
@@ -603,8 +665,10 @@
                               }
                             break;
                             case "charge_stored_card":
-                              $drName = !empty($e[$lFormFields['assignee']]) ? $e[$lFormFields['assignee']] : $e[$lFormFields['dr_name']];
-                              $dr_arr = ['Dr Varun Sharma', 'Dr Lewis Walker'];
+                              $drName             = !empty($e[$lFormFields['assignee']]) ? $e[$lFormFields['assignee']] : $e[$lFormFields['dr_name']];
+                              $stripe_customer_id = gform_get_meta($e['id'], 'stripe_customer_id');
+                              $stripe_payment_id  = gform_get_meta($e['id'], 'stripe_payment_id');
+                              $dr_arr             = ['Dr Varun Sharma', 'Dr Lewis Walker'];
                               if( $payment_status == 'Paid' && $referral_status == 'Accepted' && in_array($drName, $dr_arr, true) && strtolower($e[$lFormFields['booking_status']]) == 'booked' && strtolower($e[$lFormFields['card_details']]) == 'yes'){
                                  $value = '<button type="button" class="stripe-pay-btn" data-id="' . $e['id'] . '" data-action="stripe_repayment_modal">Process Charge</button>';
                                 ob_start();
@@ -613,22 +677,34 @@
                                 </div>
                                 <?php
                                 $end .= ob_get_clean();
-                              }                              
+                              }  
+                              else if 
+                                ($payment_status == 'Paid' && $referral_status == 'Accepted' && in_array( $drName, $dr_arr ) && strtolower($e[$lFormFields['booking_status']]) == 'booked' && ( !empty($stripe_customer_id) && !empty($stripe_payment_id) ) ){
+                                $value = '<button type="button" id="card-btn" class="stripe-pay-btn" data-id="' . $e['id'] . '" data-action="stripe_repayment_modal">Add/Update Card</button>';
+                                ob_start();
+                                ?>
+                                <div class="wa-modal-overlay" id="waModalOverlay">
+                                </div>
+                                  <?php
+                                $end .= ob_get_clean();
+                              }                          
                             break;
                             default :
                             $value = $e[$lFormFields[str_replace(" ", "_", strtolower($column))]];
                           }
-                          echo "<td class=" .str_replace(" ", "_", strtolower($column)).">$i".$start.ucwords(ucfirst($value)).$end."</td>";
+                          // echo "<td class=" .str_replace(" ", "_", strtolower($column)).">$i".$start.ucwords(ucfirst($value)).$end."</td>";
+
+                          echo '<td class="' . str_replace(" ", "_", strtolower($column)) . '" data-th="' . str_replace("_", " ", strtoupper($column)) . '">' . $i . $start . ucwords(ucfirst($value)) . $end . '</td>';
                         }
                         ?>
                       </tr>
                     <?php
                     $index++;
-                  }                  
+                  }
                   ?>
                     <tr>
-                      <td colspan="<?php echo count($report_columns)-1?>" style="text-align:right;"> Sub Total</td>
-                      <td><?php echo "$".number_format($total) ; ?></td>
+                      <td colspan="<?php echo count($report_columns)-1?>" style="text-align:right;">Sub Total</td>
+                      <td><?php echo "$".number_format($total); ?></td>
                     </tr>
                     <tr>
                       <?php if($_GET['c_page'] == $pageEnd): ?>                        
@@ -648,6 +724,9 @@
               ?>
             </tbody>
           </table>
+          <div class="update-loader" id="card-update-loader" style="display:none;">
+            <div id="card-spinner"></div>
+          </div>
         </div>
         <div class="total-count"><?php echo empty($_GET) ? 'Total Accepted Referrals' : 'Total Referrals' ?> <?php echo count($totalEntries) - $skipped ;?> ( Total Accepted on this page <?php echo $totalAccepted; ?> )</div>
       </div>

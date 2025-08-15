@@ -79,11 +79,14 @@ if(!current_user_can('receptionist')){
 						<li class="nav-item m-0 p-0 list-unstyled mx-md-2 mx-2">
 						  <a class="nav-link text-decoration-none uwp-account-account <?php echo is_page('account') ? 'active' : ''; ?>" href="/account"><i class="fa fa-user mr-1 fa-fw"></i>Personal Details</a>
 						</li>
-						<?php if(strtolower($entry[$lFormFields['card_details']]) === 'yes'){?>
+						<?php //if(strtolower($entry[$lFormFields['card_details']]) === 'yes'){?>
+						<!-- <li class="nav-item m-0 p-0 list-unstyled mx-md-2 mx-2">
+						  <a class="nav-link text-decoration-none uwp-account-payment-details <?php //echo is_page('add-update-stripe-card') ? 'active' : ''; ?>" href="/add-update-stripe-card/"><i class="fa fa-address-card mr-1 fa-fw"></i>Add/Update Card</a>
+						</li> -->
+						<?php //} ?>
 						<li class="nav-item m-0 p-0 list-unstyled mx-md-2 mx-2">
-						  <a class="nav-link text-decoration-none uwp-account-payment-details <?php echo is_page('patient-payment-details') ? 'active' : ''; ?>" href="/patient-payment-details/"><i class="fa fa-address-card mr-1 fa-fw"></i>Add/Update Card</a>
+						  <a class="nav-link text-decoration-none uwp-account-change-password" href="/billing-card-details"><i class="fa fa-address-card mr-1 fa-fw <?php echo is_page('billing-card-details') ? 'active' : ''; ?>"></i>My Card Details</a>
 						</li>
-						<?php } ?>
 						<li class="nav-item m-0 p-0 list-unstyled mx-md-2 mx-2">
 						  <a class="nav-link text-decoration-none uwp-account-change-password" href="/account/?type=change-password"><i class="fas fa-asterisk mr-1 fa-fw"></i>Change Password</a>
 						</li>
