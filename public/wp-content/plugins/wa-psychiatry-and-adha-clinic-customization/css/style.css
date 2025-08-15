@@ -1,0 +1,1482 @@
+.alert-success {
+  color: #155724;
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+}
+
+.alert {
+  position: relative;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  max-width: 400px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+.alert-warning {
+  color: #856404;
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+}
+
+.cs-submit-button {
+  background-color: #4CAF50;
+  /* Green */
+  border: none;
+  color: white;
+  /* padding: 10px 20px; */
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  /* margin: 4px 2px; */
+  cursor: pointer;
+  border-radius: 5px !important;
+  padding: 16px 40px;
+  margin: 0px;
+}
+
+form.cs-form {
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
+  gap: 10px;
+}
+
+select.cs-select {
+  width: 100%;
+  border-radius: 5px;
+  padding: 0px 15px;
+  border: 1px solid #6969694f;
+}
+
+.updated.notice.is-dismissible {
+  display: none;
+}
+
+.hide-on-payment {
+  display: none !important;
+}
+
+.cs-script-fee {
+  visibility: hidden;
+  height: 0px;
+}
+
+.gfield.gfield--type-textarea.cs-comment-box.field_sublabel_below.gfield--no-description.field_description_below.gfield_visibility_visible.cs-comment-box textarea {
+  border: 1px solid #C7C7C7 !important;
+  border-radius: 0;
+  margin-top: 8px;
+  /* border-bottom-left-radius: 50px; */
+}
+
+.cs_search_form {
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  margin-bottom: 15px;
+  margin-top: 20px;
+  z-index: 1;
+  margin-left: 100px;
+}
+
+.form-group{
+  margin: 10px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+select,
+input[type="date"] {
+  width: 170px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+.search-button {
+  /* padding-top: 32px; */
+}
+
+div.total-count {
+  margin-top: 20px;
+  padding-left: 35px;
+}
+.total-count.override{
+  margin-top: 25px !important;
+}
+td.date_created {
+  padding: 10px 10px !important;
+}
+
+.resend_payment_request button.resend-payment-request,
+.cs-reassign,
+.cs-notify-patient {
+  background-color: #131844;
+  color: white;
+  /* padding: 8px 20px; */
+  border-radius: 100px !important;
+  border: 0px;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.resend_payment_request button:hover {
+  color: rgb(0, 0, 0);
+  background-color: silver;
+  cursor: pointer;
+}
+
+.loader {
+  display: none;
+  border: 10px solid #f3f3f3;
+  /* Light grey */
+  border-top: 10px solid #3498db;
+  /* Blue */
+  border-radius: 50%;
+  margin: 20px;
+  width: 50px;
+  height: 50px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#toast-container {
+  position: fixed;
+  right: 20px;
+  top: 28%;
+  z-index: 1000000;
+}
+
+.toast {
+  display: none;
+  padding: 15px;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.toast.success {
+  color: #0f5d21;
+  font-weight: 600;
+  background-color: #79de90;
+}
+
+.toast.danger {
+  color: #721c24;
+  background-color: #f8d7da;
+}
+
+.toast.show {
+  display: block;
+  animation: fade-in 0.5s, fade-out 0.5s 2.5s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+button.booking-status {
+  text-wrap: nowrap;
+  background-color: green;
+  color: white;
+  padding: 8px 20px;
+  border: 0px;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+button.booked {
+  background-color: green;
+}
+
+button.not-booked {
+  background-color: #ccc;
+  color: black;
+}
+
+div.referral-report button {
+  width: 80%;
+  padding: 10px;
+  margin-top: 2px;
+  border-radius: 100px;
+  cursor: pointer;
+}
+
+div.referral-report {
+  min-height: 730px;
+  max-height: 730px;
+  overflow: auto;
+}
+
+button.cs-refund-payment {
+  text-wrap: nowrap;
+  background-color: red;
+  color: white;
+  padding: 8px 20px;
+  border: 0px;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+button.cs-refund-payment.refunded {
+  opacity: 0.5;
+}
+
+.referral-report th,
+td {
+  text-wrap: nowrap;
+  text-align: center;
+}
+
+.referral-report td.name {
+  text-align: left;
+}
+
+.add-patient-notes {
+  margin-right: 10px;
+}
+
+.notes-modal,
+.resend-payment-notification {
+  display: none;
+}
+
+.referral-report td i {
+  cursor: pointer;
+}
+
+.edit-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+#patient-notes {
+  border-radius: 7px;
+  width: 100%;
+}
+
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background-color: rgba(0, 0, 0, 0.5); */
+  pointer-events: auto;
+}
+
+.overlay.active {
+  display: block;
+}
+
+.model-close {
+  text-align: right;
+  background: #131844;
+  margin-bottom: 2px;
+  height: 25px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.close-btn {
+  width: auto !important;
+  padding: 0px 4px !important;
+  margin-right: 3px !important;
+  margin: 4px !important;
+}
+
+.model-close p {
+  margin-left: 5px !important;
+  color: white;
+}
+
+#tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .icon {
+  cursor: pointer;
+}
+
+#tooltip .tooltip-text {
+  visibility: hidden;
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  padding: 5px;
+  position: absolute;
+  /* bottom: 54%; */
+  left: 260%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip-text.cs-tooltip {
+  bottom: 0% !important;
+  left: 50% !important;
+}
+
+#tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+#modelContainer:hover .tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.model-container.resend-email {
+  position: absolute;
+  background-color: #131844;
+  /* top: -50px;
+    left: 75%; */
+  padding: 2px;
+  z-index: 9;
+}
+
+.cs-hide-fields {
+  opacity: 0;
+  visibility: hidden;
+  height: 0px;
+}
+
+.cs-receptionist-db span.menu-text {
+  padding: 13px 29px;
+  line-height: 17px;
+  font-size: 14px;
+  background: #131844;
+  color: white;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.tooltip-text.heading-ttip {
+  color: #000 !important;
+  background-color: #fff !important;
+  left: 807% !important;
+  bottom: -28px !important;
+  width: 340px;
+  text-wrap: wrap;
+  z-index: 1;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip-text.heading-ttip.wa-reassign-needed {
+  bottom: -150px !important;
+}
+
+.tooltip-text.heading-ttip.wa-notify-patient {
+  bottom: -85px !important;
+}
+
+.tooltip-text.heading-ttip.booking-tooltip{
+  left: -510% !important;
+  bottom: -60px !important;
+}
+
+.cs-refund-form #gform_submit_button_46 {
+  visibility: hidden;
+  opacity: 0;
+  height: 0px;
+}
+
+input.gform_button.button.cs-refund-button {
+  border-radius: 30px;
+}
+
+div.cs-db-div {
+  display: flex;
+  /* align-items: start; */
+  justify-content: center;  
+}
+/* div.cs-db-div .form-group label {
+  display: inline;
+  margin-right: 10px;
+} */
+.cs-border .ginput_container {
+  border: 1px solid;
+}
+
+/* patient tracking page css */
+
+table {
+  width: 100%;
+  /* margin: 20px auto; */
+  margin-top: 50px;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+
+thead {
+  background-color: #f9f9f9;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #f0f0f0;
+}
+
+tr.wa-tr:hover {
+  background-color: #e0e0e0;
+}
+
+
+.pdetails_btn {
+  padding: 15px;
+}
+
+input#patient_name {
+  width: 300px;
+  padding: 10px !important;
+  margin: 5px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px !important;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+input#patient_name::placeholder {
+  color: #999;
+}
+
+
+/*Help page HTML*/
+.help-container .tiles {
+  list-style: none;
+  padding: 0;
+}
+
+.help-container .tiles li {
+  float: left;
+  padding: 16px;
+  border: 2px solid #131844;
+  margin: 10px;
+  min-width: 23.3%;
+  text-align: center;
+  color: #131844;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.help-container.like-btn .tiles li:hover {
+  background-color: #131844;
+  color: #fff !important;
+}
+
+.help-container.small .tiles li {
+  padding: 8px;
+  border-radius: 15px;
+  margin: 10px 0;
+  min-width: 46%;
+}
+
+.help-container.small .tiles li:nth-child(odd) {
+  margin-right: 25px;
+}
+
+.help-container.medium {
+  float: left;
+  box-shadow: 0px 3px 21px 11px #c7c7c7;
+  padding: 20px 0px;
+}
+.help-container.medium .tiles li{
+  border:0;
+  width: 30%;
+  font-weight: normal;
+  font-size: 13px;
+  line-height: 18px;
+}
+.help-container.medium .tiles li b{
+  float:left;
+  width:100%;
+  font-size:16px;
+}
+.tiles.space-tile img,
+.tiles.space-tile i{
+  margin-right:10px;
+  margin-top: -4px;
+}
+.help-container.like-btn .tiles li:hover >  img{
+  filter: grayscale(1) invert(1);
+}
+.tiles.space-bottom img{
+  padding-bottom: 15px;
+}
+
+div.uwp-footer-link.d-inline-block a.uwp-register-link {
+  display: none !important;
+}
+
+.wa-patient-name {
+  margin: 0px !important;
+  padding: 5px 10px;
+}
+
+.wa-referrals-table td.name {
+  display: flex;
+  max-width: 350px;
+}
+
+p.wa-patient-name {
+  /* background: #d1d1d1; */
+  border-radius: 10PX;
+  cursor: pointer;
+  /* font-weight: 700; */
+}
+
+.wa-patient-name:hover {
+  background: #868686;
+}
+
+/* Style for the modal overlay */
+.wa-modal-overlay {
+  display: none;
+  position: absolute;
+  top: 9px;
+  left: 178px;
+  width: auto;
+  height: 100%;
+}
+
+/* Style for the modal content */
+.wa-modal-content {
+  position: sticky;
+  padding-top: 0px !important;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  margin-left:20px;
+  z-index: 1;
+  max-width: 700px;
+}
+
+/* Style for the arrow on the left */
+.wa-modal-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 10px solid #a6a6a6;
+  left: -10px;
+  transform: translateY(50%);
+}
+
+.table-data-fst {
+  width: 200px;
+  font-size: 16px;
+  color: #131844;
+  font-family: Verdana, Tahoma, sans-serif;
+  /* text-transform: uppercase; */
+}
+
+.table-data-snd {
+  padding: 6px 0px 6px 40px;
+  border: 1px solid #bbb6b6;
+  width: 200px;
+  font-size: 16px;
+  color: #131844;
+  font-family: Verdana, Tahoma, sans-serif;
+  border-radius: 2px;
+  text-transform: capitalize;
+}
+@media only screen and (max-width: 676px) {
+  .page-id-2076 .cs_search_form .form-group.search-button {
+    width: 50%;
+  }
+}
+.btn-styling {
+  background-color: #131844;
+  color: #fff;
+  padding: 10px 0px;
+  text-align: center;
+  font-family: Verdana, Tahoma, sans-serif;
+  text-transform: uppercase;
+  font-size: 14px;
+  width: 125px;
+  display: block;
+  border-radius: 100px;
+}
+
+.btn2-styling {
+  background-color: #b10f0f;
+  color: #fff;
+  padding: 10px 0px;
+  text-align: center;
+  font-family: Verdana, Tahoma, sans-serif;
+  text-transform: uppercase;
+  font-size: 14px;
+  width: 125px;
+  display: block;
+  border-radius: 100px;
+}
+
+td .mark::before {
+  content: '?';
+  position: absolute;
+  top: 10px;
+  left: -6px;
+  padding-top: 0px;
+  font-size: 12px;
+  text-align: center;
+  width: 18px;
+  border-radius: 100%;
+  color: #fff;
+  background-color: #131844;
+  height: 18px;
+}
+
+.mark {
+  position: relative;
+} 
+
+.wa-referrals-table thead tr {
+  position: sticky;
+  top: 0;
+  background: #131844;
+  z-index: 2;
+}
+
+.wa-referrals-table td.mobile {
+  text-wrap: wrap;
+} 
+
+.wa-notes-model {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid #131844; 
+}
+
+.search-wrap {
+  width: 100%;
+  margin: 0;
+  z-index:0;
+}
+
+div.referral-report table {
+  margin: 0;
+}
+
+.left-sidebar,.right-sidebar {
+  width: 20% !important;
+  background-image: url(https://stg-wapsychiatryandadhdclinic-env.kinsta.cloud/wp-content/uploads/2024/02/UI-mockup-Banner-image.jpg);
+  min-height: 100vh;
+  background-repeat:repeat;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.content ul li {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  flex-wrap: wrap;
+  position: relative;
+  justify-content: center;
+  gap: 20px;
+  padding: 2px;
+  border: 1px solid #000;
+  margin-bottom: 5px !important;
+}
+
+.content ul li img {
+  max-width: 28px !important;
+  position: absolute;
+  left: 20px !important;
+  bottom: 0px;
+}
+
+.content ul {
+  padding: 0;
+}
+
+.content ul li h4 {
+  margin: 0;
+  padding: 5px !important;
+	font-size: 14px !important;
+  font-family: 'ropa sans';
+	margin: 0;
+}
+
+.right-sidebar form input {
+  padding-left: 10px;
+  font-size: 13px;
+  border-radius: 10px !important;
+  height: 55px !important;
+  width: 100%;
+  max-width: 100%;
+}
+.left-sidebar h2 ,.right-sidebar h2{
+  font-size: 18px !important;
+}
+.content-right ul{
+  list-style: none;
+  padding-left:20px;
+}
+.content-right ul li h4{
+  font-size: 14px;
+  font-family: 'ropa sans';
+  margin: 8px 5px;
+}
+.left-sidebar,.right-sidebar{
+  padding-top: 66px;
+}
+.image-logo img{
+  max-width: 200px;
+}
+.arrow-right {
+  width: 0; 
+  height: 0; 
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid #131844;
+}
+.content-right li{
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 10px;
+}
+.content-right{
+  padding-top: 10px;
+}
+.page-id-1153 .fusion-column-wrapper.fusion-column-has-shadow.fusion-content-layout-column{
+  margin: 0;
+}
+@media screen and (max-width:1840px){
+  .page-id-2076 .cs_search_form{
+     margin-top: 112px;
+     width: 100%;
+   }
+  }
+@media only screen and (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .left-sidebar {
+    width: 100%;
+  }
+}
+p.wa-patient-name span {
+  text-wrap: wrap;
+}
+input#start-date.start-date-override {
+  height: 50px;
+  width: 170px;
+}
+input#end-date.end-date-override{
+  height: 50px;
+  width: 170px;
+}
+.page-id-2053 .fusion-footer #footer {
+	margin-top: 30px;
+}
+.r-6 {
+  border-radius: 6px !important;
+}
+.referral-report-table{
+  position: realtive !important;
+  height: 73%;
+  width: 100%;
+}
+
+.wa-referrals-table table th{
+  overflow: visible;
+}
+
+.table-2.referral-report.wa-referrals-table{
+  /* position: relative; */
+  height: 100%;
+  width: 100%;
+}
+.page-id-2053 .left-sidebar,
+.right-sidebar {
+  height: 97vh !important;
+}
+.page-id-2053 .custom-icon {
+	bottom: 8px !important;
+	right: 8px !important;
+}
+/* mmmm */
+.page-id-2051 .custom-icon {
+  top: 0px !important;
+  bottom: 32px; 
+  right: 7px;
+}
+.page-id-2072 .custom-icon {
+  bottom: 32px;
+  right: 7px;
+}
+.cs-db-div.change-first-section .left-sidebar.left-sidebar-override,
+.cs-db-div.change-first-section .right-sidebar.right-sidebar-override {
+  flex: 1;
+  max-width: 15%;
+}
+
+.wpbody-wrapper.change-first-section .left-sidebar.left-sidebar-override,
+.wpbody-wrapper.change-first-section .right-sidebar.right-sidebar-override {
+  max-width: 70%;
+  /* flex: 1; */
+}
+
+.custom-table-data {
+	height: 480px;
+	overflow: auto;
+}
+
+.custom-table-data table {
+	margin: 0px !important;
+}
+
+form.mb-space {
+	padding-bottom: 20px;
+}
+
+.page-id-2053 div#wpbody-content {
+	height: auto !important;
+}
+
+.page-id-2053 div#wpbody {
+	padding: 0;
+  background-image: url('../wp-content/uploads/2024/04/background-image.jpg');
+  background-size: contain;
+}
+
+.page-id-1856 #footer {
+	margin-top: 30px;
+	padding: 0;
+}
+
+.page-id-2048 #wpbody {
+	margin: 0px !important;
+}
+
+.page-id-2048 .custom-icon {
+	right: 32px !important;
+}
+html.avada-is-100-percent-template .page-id-2048 #main.width-100 {
+	padding: 0 !important;
+}
+.bulk-action-div {
+  /* position: absolute; */
+  top: 52px;
+  /* left: 0; */
+}
+@media screen and (max-width:1840px){
+ .cs_search_form{
+    margin-top: 20px;
+    width: 100%;
+  }
+ .cs_search_form .search-button:nth-last-child(2) input{
+    width: 100%;
+  }
+ .cs_search_form .form-group:last-child{
+    position:absolute;
+    top: 38px;
+  }
+  .cs-db-div.cs-single-field .cs_search_form .form-group:last-child,
+  .cs-db-div.left-space  .cs_search_form .form-group:last-child{
+    position: static;
+  }
+ .cs_search_form .form-group{
+    flex: 1;
+  }
+  .form-group select {
+    width: 100%;
+  }
+  .cs-db-div.cs-single-field .cs_search_form{
+    margin-top: 20px;
+    width: auto;
+  }
+
+  .cs-db-div.cs-single-field .form-group.search-button input{
+    width: 100%;
+  }
+  .cs_search_form.tracking-space .form-group:last-child{
+    position: static;
+  }
+  .cs_search_form.tracking-space .form-group:first-child{
+    flex: none;
+  }
+  .cs_search_form.cs-input-width .form-group input#start-date.start-date-override,
+  .cs_search_form.cs-input-width .form-group input#end-date.end-date-override{
+    width: 100%;
+   }
+   .cs_search_form.cs-input-width .form-group:last-child{
+    position: static;
+    flex: none;
+   }
+   .cs_search_form.cs-input-width{
+    margin-top: 20px;
+   }
+   .cs-db-div .cs_search_form .form-group input{
+    width: 100%;
+   }
+   .cs_search_form .form-group input#start-date.start-date-override,
+  .cs_search_form .form-group input#end-date.end-date-override{
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 992px) {
+  .page-id-1153 .content-right{
+    position: relative;
+  } 
+  div.wpbody-wrapper {
+    display: block;
+  }
+  .content-right ul {
+    position: relative;
+	}
+	#patient_details {
+		height: 450px;
+		overflow-y: auto;
+	}
+	#patient_details th{
+		white-space: nowrap;;
+	}
+	.page-id-1153 div .wa-add-new-doctor.help-section img,
+	.help-section-doctor img,
+	.help-icon-reports img,
+	.page-id-1873 div .wa-add-new-doctor.help-section img,
+	.help-section-doctor img,
+	.help-icon-reports img,
+	.page-id-2048 div .wa-add-new-doctor.help-section img,
+	.help-section-doctor img,
+	.help-icon-reports img,
+	.page-id-2053 div .wa-add-new-doctor.help-section img,
+	.help-section-doctor img,
+	.help-icon-reports img,
+	.page-id-1856 div .wa-add-new-doctor.help-section img,
+	.help-section-doctor img,
+	.help-icon-reports img,
+	.page-id-2051 div .wa-add-new-doctor.help-section img,
+	.help-section-doctor img,
+	.help-icon-reports img
+	{
+		height: auto !important;
+		max-width: 120px;
+    display: none;
+	}
+}
+
+@media only screen and (max-width: 992px) {
+
+	.page-id-1153 h4.wp-heading-inline.wa-help-div.wa-help-div-heading.fusion-responsive-typography-calculated,
+	.page-id-1873 h4.wp-heading-inline.wa-help-div.wa-help-div-heading.fusion-responsive-typography-calculated,
+	.page-id-1856 h4.wp-heading-inline.wa-help-div.wa-help-div-heading.fusion-responsive-typography-calculated,
+	.page-id-2053 h4.wp-heading-inline.wa-help-div.wa-help-div-heading.fusion-responsive-typography-calculated,
+	.page-id-2051 h4.wp-heading-inline.wa-help-div.wa-help-div-heading.fusion-responsive-typography-calculated,
+	.page-id-2048 h4.wp-heading-inline.wa-help-div.wa-help-div-heading.fusion-responsive-typography-calculated{
+		font-size: 18px !important;
+		margin: 0;
+		padding-top: 10px;
+	}
+
+	.page-id-1153 .wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p,
+	.page-id-2053 .wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p,
+	.page-id-1873 .wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p,
+	.page-id-2048 .wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p,
+	.page-id-1856 .wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p,
+	.page-id-2051 .wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p{
+		font-size: 16px;
+		font-weight: 300;
+		padding-top: 10px;
+	}
+
+	.page-id-1873 div .wa-add-new-doctor.help-section,
+	.page-id-1873 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-1873 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-2048 div .wa-add-new-doctor.help-section,
+	.page-id-2048 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-2048 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-2053 div .wa-add-new-doctor.help-section,
+	.page-id-2053 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-2053 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-2051 div .wa-add-new-doctor.help-section,
+	.page-id-2051 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-2051 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-1856 div .wa-add-new-doctor.help-section,
+	.page-id-1856 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-1856 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-1153 div .wa-add-new-doctor.help-section,
+	.page-id-1153 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-1153 div .wa-add-new-doctor.help-section-doctor {
+		max-width: 230px;
+	}
+
+	.page-id-1873 div .wa-add-new-doctor.help-section,
+	.page-id-1873 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-1873 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-2051 div .wa-add-new-doctor.help-section,
+	.page-id-2051 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-2051 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-1856 div .wa-add-new-doctor.help-section,
+	.page-id-1856 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-1856 div .wa-add-new-doctor.help-section-doctor,
+	.page-id-2048 div .wa-add-new-doctor.help-section,
+	.page-id-2048 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-2048 div .wa-add-new-doctor.help-section-doctor {
+		left: 100px;
+		top: 0;
+		min-height: 210px;
+	}
+
+	.page-id-2053 div .wa-add-new-doctor.help-section,
+	.page-id-2053 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-2053 div .wa-add-new-doctor.help-section-doctor{
+		left: 126px;
+		top: 0;
+		min-height: 410px;
+	}
+	.page-id-1153 div .wa-add-new-doctor.help-section,
+	.page-id-1153 div .wa-add-new-doctor.help-icon-reports,
+	.page-id-1153 div .wa-add-new-doctor.help-section-doctor {
+		left: 60px;
+		top: 0;
+		min-height: 176px;
+	}
+
+	.cs-db-div.change-first-section .left-sidebar.left-sidebar-override,
+	.cs-db-div.change-first-section .right-sidebar.right-sidebar-override,
+	.cs-db-div.change-first-section div#wpbody-content {
+		max-width: 100% !important;
+		width: 100% !important;
+		height: 500% !important;
+	}
+
+	.wpbody-wrapper.change-first-section .left-sidebar.left-sidebar-override,
+	.wpbody-wrapper.change-first-section .right-sidebar.right-sidebar-override,
+	.wpbody-wrapper.change-first-section div#wpbody-content {
+		max-width: 100% !important;
+		width: 100% !important;
+		height: 500% !important;
+	}
+
+	.change-first-section .table-2 .referral-report {
+		position: static;
+		height: 648px;
+		width: 100%;
+		overflow-x: auto;
+	}
+
+	.change-first-section .referral-report-table {
+		position: static;
+		height: 648px;
+		width: 100%;
+		overflow-x: auto;
+	}
+
+	.change-first-section .table-2.referral-report.wa-referrals-table {
+		overflow: auto;
+	}
+
+	.cs-db-div.change-first-section .left-sidebar,
+	.cs-db-div.change-first-section .right-sidebar {
+		min-height: 100%;
+	}
+
+	.wpbody-wrapper.change-first-section .left-sidebar,
+	.wpbody-wrapper.change-first-section .right-sidebar {
+		min-height: 100%;
+	}
+
+	.page-id-1153 .custom-icon {
+		right: 35px !important;
+	}
+
+	.wpbody-wrapper.change-first-section div .wa-add-new-doctor {
+		min-height: 370px;
+	}
+}
+
+@media only screen and (max-width: 1750px) {
+  .cs-db-div.change-first-section .content ul li img {
+    position: static;
+  }
+
+  .wpbody-wrapper.change-first-section .content ul li img {
+    position: static;
+  }
+
+  .cs-db-div.change-first-section .content ul li {
+    display: block;
+    text-align: center;
+  }
+
+  .wpbody-wrapper.change-first-section .content ul li {
+    display: block;
+    text-align: center;
+  }
+
+  .wpbody-wrapper.change-first-section .content-right ul {
+    padding-left: 0px;
+  }
+
+  .cs-db-div.change-first-section .content-right ul {
+    padding-left: 0px;
+  }
+}
+
+@media only screen and (max-width: 567px) {
+	.wa-add-new-doctor.help-section p,
+	.help-section-doctor p,
+	.help-icon-reports p {
+		font-size: 13px !important;
+		padding-top: 10px !important;
+	}
+
+	.wpbody-wrapper.change-first-section div .wa-add-new-doctor {
+		min-height: 179px !important;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	body #tooltip .tooltip-text-add {
+		left: 280% !important;
+	}
+	.page-id-2048 .tooltip-text-add.heading-ttip.add-edit-tooltip {
+		bottom: -28px !important;
+		width: 370px;
+	}
+}
+
+@media only screen and (max-width: 555px) {
+	body #tooltip .tooltip-text-add {
+		left: -135% !important;
+	}
+	.page-id-2048 .tooltip-text-add.heading-ttip.add-edit-tooltip {
+		bottom: -77px !important;
+		width: 182px;
+	}
+	.page-id-2051 #tooltip .tooltip-text-add  {
+		left: -298% !important;
+	}
+	.page-id-2051 .tooltip-text-add.heading-ttip.add-edit-tooltip-text  {
+		bottom: -85px !important;
+		width: 220px !important;
+	}
+	.page-id-2051 .tooltip-text.heading-ttip {
+		left: 221% !important;
+		bottom: -36px !important;
+		width: 211px !important;
+	}
+}
+#toTop.fusion-to-top-active {
+  display:none;
+} 
+
+.wa-modal-content table tr td{
+  max-width: 440px !important;
+}
+
+div a button.cs-resend-password{
+  background-color: #131844;
+  color: white;
+  border-color: #131844;
+}
+
+/* Patient Search CSS fro Reconciliation Report */
+
+#patient-search-form{
+  display: flex;
+  align-items: flex-end;
+  /* gap: 20px; */
+  flex-wrap: wrap;
+  justify-content: start;
+}
+
+.forms-wrapper{
+  display: flex;
+}
+
+.patient-search-field{
+  border: 0px !important;
+  height: 50px !important;
+  width: 200px;
+  border-radius: 6px !important;
+}
+
+.wa-sidebar-bg{
+  background-image: url(https://wapsychiatry2.com.au/wp-content/uploads/2024/05/WA-Psychiatry-menu-background-scaled.jpg);
+}
+
+/* bulk rejection confirmation popup button */
+#bulkRejectionForm button.cs-button-size {
+  width: auto;
+}
+button.disableRejectButton{
+  background-color: #c3c3c3;
+  color:#000;
+  cursor:pointer;
+};
+.cs-flex button.disableRejectButton .fusion-button:hover{
+  background-color: #c3c3c3;
+  color:#000;
+}
+.cs-flex{
+  display: flex;
+  align-items: end ;
+  justify-content: space-between;
+}
+.cs-flex .fusion-button:hover {
+  background: #c3c3c3;
+}
+.cs-flex .form-group {
+    margin:0px;
+}
+.cs-flex .cs-button-size,
+.cs-flex .form-group.search-button {
+  margin-left: 10px;
+}
+.cs-flex .form-group label {
+  margin: 0 10px 0 0px;
+}
+#wpbody-content {
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.wa-referrals-table .cs-button-size{
+  width: 105px;
+}
+.bulk-action-div .cs-button-size{
+  margin-left: 5px;
+}
+.bulk-action-div p{
+  /** used inline important **/
+  margin-left: 0px !important;
+  margin-bottom: 0px;
+} 
+/* Hide submit button */
+div.csb-action-button{
+  display:none;
+}
+.pagination{
+  width: 100%;
+  max-width: 85%;
+}
+/* div.cs-db-div{
+  justify-content:end;
+} */
+.cs_search_form .form-group.search-button{
+  margin-right:5px;
+  margin-top:35px;
+}
+ .cs_search_form{
+  align-items: center;
+}
+.cs_search_form .form-group:last-child{
+  right: 0;
+}
+.cs_search_form .button-flex{
+  display:flex;
+  align-items:center;
+}
+.cs-db-div.cs-single-field{
+  justify-content: space-between;
+}
+.cs_search_form.tracking-space{
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 20px;
+}
+.cs-db-div.left-space .cs_search_form,
+.cs-db-div.left-space .form-group select,
+.cs-db-div.left-space .form-group input,
+.cs-db-div.left-space .form-group input#end-date.end-date-override,
+.cs-db-div.left-space .form-group input#start-date.start-date-override{
+  width: 100%;
+}
+.cs-db-div.left-space .form-group{
+  flex: 1;
+}
+.cs-db-div.left-space .cs_search_form .form-group.search-button{
+  flex:none;
+}
+@media only screen and (max-width: 1320px) {
+  
+  .cs-db-div.left-space .cs_search_form{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 5px; /* Optional: Adds space between elements */
+  }
+  .cs-db-div.left-space .cs_search_form .form-group{
+    flex: 1;
+    min-width: 48%;
+  }
+  .cs-db-div.left-space .cs_search_form .form-group.search-button{
+    min-width: auto;
+    position: static;
+  }
+}
+@media only screen and (max-width: 992px) {
+  
+  .form-group.search-button{
+    margin-right: 0;
+  }
+}
+@media only screen and (max-width: 676px) {
+  #search-form{
+    justify-content: center;
+  }
+  .bulk-action-div select{
+    width: 100%;
+  }
+  .cs-db-div.left-space .cs_search_form{
+    display: block;
+  }
+  div.cs-db-div{
+    display: block;
+  }
+  .bulk-action-div {
+    width: 100%;
+  }
+  #search-form {
+    margin-top: 90px;
+  }
+  #bulk-action-dropdown{
+    flex-basis: 100%;
+    margin-right: 0px;
+  }
+  #search-form div.form-group:first-child {
+    flex-basis: 100%;
+  }
+  .form-group #search-category{
+    width: 100%;
+  }
+  .bulk-action-div{
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .cs_search_form .form-group:last-child{
+    position: static;
+  }
+  .cs_search_form .csv-btn{
+    width: 100%;
+    display: block;
+    text-align:center;
+  }
+  .cs_search_form {
+    display:block;
+    margin-top: 40px;
+  }
+  .cs_search_form .form-group.search-button{
+    margin-top: 20px;
+    display: inline-block;
+  }
+  .bulk-action-div {
+    top:-60px;
+  }
+  .bulk-action-div.top-phone-0{
+    top: 0;
+  }
+  .cs-db-div.cs-single-field #search-form.cs_search_form{
+    margin-top: 40px;
+    display: flex;
+    align-items: end;
+  }
+  .cs-db-div.cs-single-field .form-group.search-button {
+    margin: 0;
+}
+.cs_search_form.tracking-space{
+  display: flex;
+}
+.cs_search_form.tracking-space .form-group:first-child{
+  flex: 100%;
+}
+.cs_search_form.tracking-space .form-group input#patient_name{
+  width: 100%;
+}
+.cs_search_form{
+  display: block;
+}
+}
+
+.readonly-deposit-form-fields input{
+  pointer-events: none;
+  background-color: #f9f9f9;
+}
+
+#input_3_25{
+  display: flex;
+  gap: 10px;
+}
+.page-id-1895 .navbar-light .align-items-center,
+.page-id-1895 .navbar-light .uwp-account-wp2fa,
+.page-id-1895 .navbar-light .uwp-account-delete-account {
+  display: none !important;
+}
