@@ -1,5 +1,6 @@
 
 jQuery(document).ready(function() {
+
   function showToast(message, alert_class) {
     var toastContainer = document.getElementById('toast-container');
     var toast = document.createElement('div');
@@ -13,6 +14,7 @@ jQuery(document).ready(function() {
       toastContainer.removeChild(toast);
     }, 5000);
   }
+  
   jQuery(document).on('click', 'td.resend_payment_request a', function(event){
     event.stopPropagation();
     event.preventDefault();
@@ -127,8 +129,6 @@ jQuery(document).ready(function() {
   // jQuery('.cs-refund-button').on('click', function(e){
   //   e.preventDefault();
   //   var self = jQuery(this);
-  //   // self.hide();
-  //   // var entry_id = self.data('id');
   //   var entry_id = jQuery('.refund-reference input').val();
   //   let d_action = jQuery('.wa-referral-type input').val()+'get_payment_entry_details';
   //   jQuery.ajax({
@@ -136,7 +136,7 @@ jQuery(document).ready(function() {
   //     url : ajax_call.ajaxurl,
   //     data : { 
   //       action : d_action, 
-  //       entry_id : entry_id
+  //       entry_id : entry_id,
   //     },
   //     success: function(response){
   //       var result = JSON.parse(response);
@@ -194,9 +194,6 @@ jQuery(document).ready(function() {
     });
   } 
 
-
-
-
   var $editIcon = jQuery('.add-patient-notes');
   $editIcon.on('click', function(event) {
     event.stopPropagation();
@@ -252,6 +249,7 @@ jQuery(document).ready(function() {
     let self = jQuery(this);
     let entry_id = jQuery(this).data('id');
     let force    = jQuery(this).data('force');
+    let action    = jQuery(this).data('action');
     self.hide();
     // if(force = 1){
     //   confirm()
@@ -259,7 +257,7 @@ jQuery(document).ready(function() {
 
     self.next().show();
     var data =  {
-      action    : 'notify_the_patient',
+      action    : action,
       _p_id     : entry_id,
       force     : force
     };
@@ -268,6 +266,7 @@ jQuery(document).ready(function() {
       url : ajax_call.ajaxurl,
       data : data,
       success: function(response){
+        console.log(response);
         result = JSON.parse(response);
         self.show();
         self.next().hide();
@@ -280,16 +279,14 @@ jQuery(document).ready(function() {
     });
   })
 
-  jQuery(document).ready(function ($) {
-    $('ul.tiles.space-tile li').on('click', function (e) {
-      e.preventDefault();
-      let d_index = jQuery(this).data('index');
+  jQuery('ul.tiles.space-tile li').on('click', function (e) {
+    e.preventDefault();
+    let d_index = jQuery(this).data('index');
 
-        // Scroll to the target element
-        $('html, body').animate({
-            'scrollTop': parseInt($(".wa-help-" + d_index).offset().top - 320)
-        }, 2000, 'swing');
-    });
+      // Scroll to the target element
+      jQuery('html, body').animate({
+          'scrollTop': parseInt(jQuery(".wa-help-" + d_index).offset().top - 320)
+      }, 2000, 'swing');
   });
 
   jQuery(document).on('click', 'p.wa-patient-name', function() {
@@ -331,6 +328,293 @@ jQuery(document).ready(function() {
       }
     });
   });
+
+  // This will work on clicking on payment status ( PAID ) in reconciliation report 
+  jQuery(document).on('click', 'p.wa-payment-status', function() {
+    jQuery(this).css('cursor', 'pointer');
+    pDetailsCloseModal();
+    var parent = jQuery(this).parents('td');
+    var paymentDetails = jQuery(this).data('id');
+    var paymentAction = jQuery(this).data('action');
+
+    var buttonRect = this.getBoundingClientRect();
+
+    jQuery.ajax({
+      type: 'POST',
+      url: ajax_call.ajaxurl,
+      data: {
+        action : paymentAction,
+        paymentDetails: paymentDetails
+      },
+      success: function(response){
+        var result = JSON.parse(response);
+        jQuery('.wa-modal-overlay').html('');
+        parent.find('.wa-modal-overlay').html(result.body.html);
+        var modalContent = parent.find('.wa-modal-content');
+
+        parent.find('.wa-modal-overlay').css('display', 'block');
+      }
+    })
+  });
+
+  // This will work on clicking on stripe payment button in reconciliation report 
+  jQuery(document).on('click', '.stripe-pay-btn', function() {
+    pDetailsCloseModal();
+    var parent = jQuery(this).parents('td');
+    var e_id = jQuery(this).data('id');
+    var paymentAction = jQuery(this).data('action');
+
+    var buttonRect = this.getBoundingClientRect();
+
+    jQuery.ajax({
+      type: 'POST',
+      url: ajax_call.ajaxurl,
+      data: {
+        action : paymentAction,
+        entry_id: e_id
+      },
+      success: function(response){
+        var result = JSON.parse(response);
+        jQuery('.wa-modal-overlay').html('');
+        parent.find('.wa-modal-overlay').html(result.body.html);
+        var modalContent = parent.find('.stripe-repayment-container');
+
+        parent.find('.wa-modal-overlay').css('display', 'block');
+      }
+    })
+  });
+
+
+  jQuery(document).on('click', '.edit-stripe-card-btn', function() {
+    pDetailsCloseModal();
+    var parent = jQuery(this).parents('td');
+    var id     = jQuery(this).data('id');
+
+    jQuery.ajax({
+      type: 'POST',
+      url: ajax_call.ajaxurl,
+      data: {
+        action : 'load_card_modal',
+        entry_id: id
+      },
+      success: function(response){
+        var result = JSON.parse(response);
+        jQuery('.wa-modal-overlay').html('');
+        parent.find('.wa-modal-overlay').html(result.body.html);
+        parent.find('.wa-modal-overlay').css('display', 'block');
+      }
+    })
+  });
+  
+  // prevents the event from bubbling up (or propagating) to parent elements in the DOM 
+  jQuery(document).on('click', '.stripe-repayment-container', function(event) {
+    event.stopPropagation();
+  });
+
+    // prevents the event from bubbling up (or propagating) to parent elements in the DOM 
+  // jQuery(document).on('click', '.stripePopupModal', function(event) {
+  //   event.stopPropagation();
+  // });
+
+  // This will work on clicking on pay button in the stripe repayment modal and this feature is used to displaying repayment form section
+  jQuery(document).on('click', '#show-repayment-form', function() {
+    jQuery('.stripe-repayment-container').css('height', '445px'); 
+    jQuery('#repayment-form').slideDown();
+    jQuery(this).hide();
+  });
+
+  // This feature is used to display the processing fee and total amount on entering the amount in the main input field
+  let typingTimer;
+  jQuery(document).on('input', '#stripe-amount-input', function () {
+    const $input          = jQuery(this);
+    const $loader         = jQuery('#amount-loader');
+    const $button         = jQuery('.stripe-repayment-btn');
+    const $container      = jQuery('.stripe-repayment-container');
+    const $errorMessage   = jQuery('#amount-error-message');
+    const $feeField       = jQuery('#stripe-processing-fee');
+    const $totalField     = jQuery('#stripe-total-amount');
+    const $feeContainer   = jQuery('#processing-fee-container');
+
+    $button.prop('disabled', true).css('opacity', '0.5');
+    clearTimeout(typingTimer);
+    const value = $input.val();
+
+    if (!isNaN(value) && value > 0) {
+      $errorMessage.removeClass('error-visible').hide();
+    }
+
+    if (value === '') {
+      $loader.hide();
+      $input.prop('disabled', false);
+      $feeField.prop('disabled', false);
+      $totalField.prop('disabled', false);
+      return;
+    }
+
+    // Delay before showing loader and disabling input
+    typingTimer    = setTimeout(function () {
+    const original = parseFloat(value);
+
+      if (isNaN(original) || original === 0) {
+        $loader.hide();
+        $input.prop('disabled', false);
+        $feeField.prop('disabled', false);
+        $totalField.prop('disabled', false);
+        return;
+      }
+
+      // Show loader and disable input after 1s of no typing
+      $loader.show();
+      $input.prop('disabled', true);
+
+      // Delay to simulate processing time (optional)
+      setTimeout(function () {
+        const fee   = original * 0.017 + 0.30;
+        const total = (original + fee).toFixed(2);
+
+        $feeField.val(fee.toFixed(2));
+        $feeField.css('opacity', '0.6');
+        $totalField.val(total);
+        $totalField.css('opacity', '0.6');
+
+        $feeContainer.show();
+        $input.prop('disabled', false);
+        $loader.hide();
+        $feeField.prop('disabled', true);
+        $totalField.prop('disabled', true);
+        $container.css('height', '615px');
+        $button.prop('disabled', false).css('opacity', '1'); 
+      }, 1000); // Fee calculation delay
+    }, 1000); // Wait 1s after user stops typing
+  });
+
+  // Sent AJAX request for stripe repayment from a patient
+  var showAlert = true;
+  jQuery(document).on('click', '.stripe-repayment-btn', function(event) {
+
+    if(!showAlert){
+      return;
+    }
+
+    event.preventDefault();
+
+    const $btn          = jQuery(this);
+    const entryId       = $btn.data('id');
+    const action        = $btn.data('action');
+    const pName         = $btn.data('name');
+    const amount        = parseFloat(jQuery('#stripe-amount-input').val());
+    const $loader       = jQuery('#stripe-repayment-loader');
+    const $errorMessage = jQuery('#amount-error-message');
+    const $container    = jQuery('.stripe-repayment-container');
+    const fee           = amount * 0.017 + 0.30;
+    const total         = (amount + fee).toFixed(2);
+
+
+    if (isNaN(amount)) {
+      $errorMessage
+        .addClass('error-visible')
+        .html('<i class="fas fa-exclamation-circle"></i>Please enter the amount.')
+        .show();
+      $container.css('height', '460px');
+      return;
+    }
+
+    if (amount <= 0) {
+      $errorMessage
+        .addClass('error-visible')
+        .html('<i class="fas fa-exclamation-circle"></i>Please enter an amount greater than 0.')
+        .show();
+      $container.css('height', '460px');
+      return;
+    }
+
+    if(amount){
+      swal({
+        title: "",
+        content: {
+          element: "div",
+          attributes: {
+            innerHTML: 
+              `<div style="text-align: center;">
+                <img src= "${ajax_call.homeUrl}/wp-content/uploads/2025/07/Icon-round-Question_mark.svg.png"
+                    width="50px"/>
+                <h3>Appointment Fee</h3>
+                <p>Confirm fee of <b>$${total}</b> (including processing fee) for <b>${pName}</b></p>
+              </div>`
+          }
+        },
+        buttons: {
+          cancel: {
+            text: "Cancel",
+            visible: true,
+            className: "",
+          },
+          confirm: {
+            text: "Confirm",
+            className: "swal-button--confirm-green",
+          }
+        }
+      }).then((willConfirm) => {
+        if (willConfirm) {
+          jQuery.ajax({
+            url: ajax_call.ajaxurl,
+            type: 'POST',
+            data: {
+              entry_id: entryId,
+              action: action,
+              amount: total,
+            },
+            success: function(response) {
+              let result;
+              try {
+                result = JSON.parse(response);
+              } catch (e) {
+                console.error('Invalid jSON response', e);
+                return;
+              }
+
+              if (result?.status?.code) {
+                swal(result.status.message, {
+                  icon: "success",
+                  buttons: false,
+                  timer: 2000
+                });
+                $container.hide();
+              } else {
+                swal("Payment Cancelled", {
+                  icon: "error",
+                  buttons: false,
+                  timer: 2000
+                });
+                $container.hide();
+              }
+            },
+            error: function(xhr, status, error) {
+              swal("An error occurred while processing the payment.", {
+                icon: "error",
+                buttons: false,
+                timer: 2000
+              });
+              console.error('AJAX Error:', error);
+              $container.hide();
+            }
+          });
+        } else {
+          swal("Payment Cancelled", {
+            icon: "error",
+            buttons: false,
+            timer: 2000
+          });
+        }
+      });
+    }
+  });
+
+  function pDetailsCloseModal() {
+    jQuery('.wa-modal-overlay').css('display', 'none');
+    jQuery('.wa-payment-status').off('click');
+  }
+
   jQuery(document).on('click', '.wa-modal-overlay', function(event) {
       closeModal();
   });
@@ -343,18 +627,20 @@ jQuery(document).ready(function() {
   var enableButton = function(selector){
     jQuery(selector).attr('disabled', false);
   }
+
   var disableButton = function(selector){
     selector.attr('disabled', true);
   }
 
-
-  jQuery(document).on('click', '.wa-modal-content, .stripe-repayment-container', function(event){
+  jQuery(document).on('click', '.wa-modal-content, .stripe-repayment-container, .paymentDetailsPopup', function(event){
     event.stopPropagation();
   })
-  
+
   jQuery(document).on('click', '.wa-modal-cross', function(){
     closeModal();
+    location.reload();
   });
+  
   gotoBack = function(){
     if (window.history.length > 1) {
       // There is at least one page to go back to
@@ -393,15 +679,15 @@ jQuery(document).ready(function() {
     }
   });
 
-
   // jQuery(document).ready(function(){
   //   const urlParams = new URLSearchParams(window.location.search);  
   //   if(window.location.search === ''){
   //     return;
-  //   }    
+  //   }
+  //   var regex = /\/referral-action\//;
+  
   //   confirmation_message = jQuery('.wa-confirmation-message').val();
   //   var hash = jQuery('.wa-confirmation-message').data('hash');
-  //   var regex = /\/referral-action\//;
   //   if (regex.test(window.location.pathname) && !urlParams.has('is_confirmed') && confirmation_message !== '' ) {
   //     swal({
   //       title: confirmation_message,
@@ -423,132 +709,64 @@ jQuery(document).ready(function() {
   //   }
   // });
 
+  jQuery(document).on('click', 'td.resend_password a', function(e){
+    e.preventDefault();
+    var self = jQuery(this);
+    if( !self ){
+      return;
+    }
+    self.hide();
+    self.next().show();
 
-  //resend password js
-  jQuery(document).ready(function(){
-    jQuery(document).on('click', 'td.resend_password a', function(e){
-      e.preventDefault();
+    var email = jQuery(this).data('email');
+    jQuery.ajax({
+      type : 'POST',
 
-      var self = jQuery(this);
-      if( !self ){
-        return;
-      }
-      self.hide();
-      self.next().show(); 
- 
-      var email = self.data('email');
-      jQuery.ajax({
-        type : 'POST',
-        url : ajax_call.ajaxurl,
-        data : {
-          action : 'resend_password_mail',
-          email : email,
-        },
-        success: function(response){ 
-          self.show();
-          self.next().hide(); 
-          var result = JSON.parse(response);
-          if(result.code){
-            showToast(result.message, 'success');
-          }else{
-            showToast(result.message, 'danger');
-          }
+      data : {
+        action : 'resend_password_mail',
+        email : email,
+      },
+      success: function(response){
+
+        self.show();
+        self.next().hide();
+
+        var result = JSON.parse(response);
+        if(result.code){
+          showToast(result.message, 'success');
+        }else{
+          showToast(result.message, 'danger');
         }
-      })
+      }
     })
-  })
-   // confirmation modal for bulk rejection
-  jQuery('#bulk-action-confirm-btn').prop('disabled', true).addClass('disableRejectButton');
-  jQuery('#bulk-action-dropdown').change(function() {
-    if (jQuery(this).val() == 'reject') {
-      jQuery('#bulk-action-confirm-btn').prop('disabled', false).removeClass('disableRejectButton');
-    } else {
-      jQuery('#bulk-action-confirm-btn').prop('disabled', true).addClass('disableRejectButton');
-    }
-  });
-  jQuery('#bulk-action-confirm-btn').click(function(event) {
-    event.preventDefault();
-    swal({
-      title: "Please confirm that you want to reject the selected entries.",
-      icon: "info",
-      buttons: {
-        confirm: {
-          text: "Yes",
-          value: true,
-          visible: true,
-          className: "",
-          closeModal: true
-        },
-        cancel: {
-          text: "No",
-          value: false,
-          visible: true,
-          className: "",
-          closeModal: true,
-        },
-      }
-    }).then((willConfirm) => {
-      if (willConfirm) {
-        swal("Bulk rejection has been successfull.", {
-          icon: "success",
-          buttons: false
-        });
-        jQuery('form#bulk-rejection-form input.cs-bulk-popup').click();
-      } else {
-        swal("Bulk rejection has been cancelled", {
-          icon: "error",
-          buttons: false
-        });
-      }
-    });
-  });
+  }) 
 
-  // confirmation modal for logs entries delete
-  jQuery('#bulk-delete-confirm-btn').prop('disabled', true).addClass('disableRejectButton');
-  jQuery('#bulk-delete-dropdown').change(function() {
-    if (jQuery(this).val() == 'delete') {
-      jQuery('#bulk-delete-confirm-btn').prop('disabled', false).removeClass('disableRejectButton');
-    } else {
-      jQuery('#bulk-delete-confirm-btn').prop('disabled', true).addClass('disableRejectButton');
-    }
-  });
+  // jQuery(document).on('change', '.patient-dob input', function() {
+  //   var [day, month, year] = jQuery(this).val().split('/').map(Number);
+  //   var dob = new Date(year, month - 1, day);
+  //   var today = new Date();
+  //   var age = today.getFullYear() - dob.getFullYear();
+  //   var m = today.getMonth() - dob.getMonth();
 
-  jQuery('#bulk-delete-confirm-btn').click(function(event) {
-    event.preventDefault();
-    swal({
-      title: "Please confirm that you want to delete the selected entries.",
-      icon: "info",
-      buttons: {
-        confirm: {
-          text: "Yes",
-          value: true,
-          visible: true,
-          className: "",
-          closeModal: true
-        },
-        cancel: {
-          text: "No",
-          value: false,
-          visible: true,
-          className: "",
-          closeModal: true,
-        },
-      }
-    }).then((willConfirm) => {
-      if (willConfirm) {
-        swal("Bulk deletion has been successfull.", {
-          icon: "success",
-          buttons: false
-        });
-        jQuery('form#bulk-deletion-form input.delete-action-btn').click();
-      } else {
-        swal("Bulk deletion has been cancelled", {
-          icon: "error",
-          buttons: false
-        });
-      }
-    });
-  });
+  //   if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+  //     age--;
+  //   }
+
+  //   var Drs = '<option value="">Select</option>';
+  //   var isChild = age < 15;
+  //   var doctorsList = isChild ? ajax_call.adhd_doctors['child'] : ajax_call.adhd_doctors['all'];
+  //   var childDoctors = new Set(ajax_call.adhd_doctors['child']);
+  //   var disabledDoctors = new Set(ajax_call.adhd_doctors['disabled']);
+
+  //   doctorsList.forEach(function(doctor) {
+  //     if (isChild || !childDoctors.has(doctor)) {
+  //       Drs += `<option value="${doctor}"${disabledDoctors.has(doctor) ? 'disabled' : ''}>${doctor}</option>`;
+  //     }
+  //   });
+  //   console.log(Drs);
+  //   jQuery('.wa-telehealth').toggle(!isChild);
+  //   jQuery('.wa-doctors select.large.gfield_select').html(Drs);
+  // });
 
   jQuery(document).on('change', '.patient-dob input', function () {
     const [day, month, year] = jQuery(this).val().split('/').map(Number);
@@ -610,9 +828,30 @@ jQuery(document).ready(function() {
     }
   });
 
+
+
+
+
   jQuery(document).on('change', '#input_3_25 input[type="radio"]', function(){
     if(jQuery(this).val() === 'Yes'){
-      window.location.href = ajax_call.homeUrl + '/referral-extension-form/';
+      window.location.href = ajax_call.homeUrl + '/referral-extension-form/';      
+    }
+  });
+
+  // login password eye button functionality
+  jQuery("#togglePassword").click(function() {
+    var passwordField = jQuery("#user_pass");
+    var hideIcon = jQuery("#hideIcon");
+    var showIcon = jQuery("#showIcon");
+
+    if (passwordField.attr("type") === "password") {
+        passwordField.attr("type", "text");
+        hideIcon.hide();
+        showIcon.show();
+    } else {
+        passwordField.attr("type", "password");
+        hideIcon.show();
+        showIcon.hide();
     }
   });
 
@@ -621,11 +860,10 @@ jQuery(document).ready(function() {
     this.value = this.value.replace(/\D/g, '').substring(0, 6);
   });
 
-  ///////////////////////// Onboard form signature field js ////////////////////////
+  // This function is used for signature field in the onboard form
   (function() {
     const canvas = document.getElementById('signature-pad');
-    if (!canvas) return; // Safety check if canvas not found
-
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let drawing = false;
     let isCanvasModified = false;
@@ -705,266 +943,11 @@ jQuery(document).ready(function() {
     });
   })();
 
-  function pDetailsCloseModal() {
-    jQuery('.wa-modal-overlay').css('display', 'none');
-    jQuery('.wa-payment-status').off('click');
-  }
+  // if (window.location.href === "https://wapsychiatry2.com.au/account/?type=change-password") {
+  //   document.querySelector('#main').style.backgroundColor = '#E9EFFB';
+  // }
 
-  // This will work on clicking on payment status ( PAID ) in reconciliation report 
-  jQuery(document).on('click', 'p.wa-payment-status', function() {
-    jQuery(this).css('cursor', 'pointer');
-    pDetailsCloseModal();
-    var parent = jQuery(this).parents('td');
-    var paymentDetails = jQuery(this).data('id');
-    var paymentAction = jQuery(this).data('action');
-
-    var buttonRect = this.getBoundingClientRect();
-
-    jQuery.ajax({
-      type: 'POST',
-      url: ajax_call.ajaxurl,
-      data: {
-        action : paymentAction,
-        paymentDetails: paymentDetails
-      },
-      success: function(response){
-        var result = JSON.parse(response);
-        jQuery('.wa-modal-overlay').html('');
-        parent.find('.wa-modal-overlay').html(result.body.html);
-        var modalContent = parent.find('.wa-modal-content');
-
-        parent.find('.wa-modal-overlay').css('display', 'block');
-      }
-    })
-  });
-
-  // This will work on clicking on stripe payment button in reconciliation report 
-  jQuery(document).on('click', '.stripe-pay-btn', function() {
-    pDetailsCloseModal();
-    var parent = jQuery(this).parents('td');
-    var e_id = jQuery(this).data('id');
-    var paymentAction = jQuery(this).data('action');
-
-    var buttonRect = this.getBoundingClientRect();
-
-    jQuery.ajax({
-      type: 'POST',
-      url: ajax_call.ajaxurl,
-      data: {
-        action : paymentAction,
-        entry_id: e_id
-      },
-      success: function(response){
-        var result = JSON.parse(response);
-        jQuery('.wa-modal-overlay').html('');
-        parent.find('.wa-modal-overlay').html(result.body.html);
-        var modalContent = parent.find('.stripe-repayment-container');
-
-        parent.find('.wa-modal-overlay').css('display', 'block');
-      }
-    })
-  });
-  
-  // prevents the event from bubbling up (or propagating) to parent elements in the DOM 
-  jQuery(document).on('click', '.stripe-repayment-container', function(event) {
-    event.stopPropagation();
-  });
-
-  // This will work on clicking on pay button in the stripe repayment modal and this feature is used to displaying repayment form section
-  jQuery(document).on('click', '#show-repayment-form', function() {
-    jQuery('.stripe-repayment-container').css('height', '475px'); 
-    jQuery('#repayment-form').slideDown();
-    jQuery(this).hide();
-  });
-
-  // This feature is used to display the processing fee and total amount on entering the amount in the main input field
-  let typingTimer;
-  jQuery(document).on('input', '#stripe-amount-input', function () {
-    const $input          = jQuery(this);
-    const $loader         = jQuery('#amount-loader');
-    const $button         = jQuery('.stripe-repayment-btn');
-    const $container      = jQuery('.stripe-repayment-container');
-    const $errorMessage   = jQuery('#amount-error-message');
-    const $feeField       = jQuery('#stripe-processing-fee');
-    const $totalField     = jQuery('#stripe-total-amount');
-    const $feeContainer   = jQuery('#processing-fee-container');
-
-    $button.prop('disabled', true).css('opacity', '0.5');
-    clearTimeout(typingTimer);
-    const value = $input.val();
-
-    if (!isNaN(value) && value > 0) {
-      $errorMessage.removeClass('error-visible').hide();
-    }
-
-    if (value === '') {
-      $loader.hide();
-      $input.prop('disabled', false);
-      $feeField.prop('disabled', false);
-      $totalField.prop('disabled', false);
-      return;
-    }
-
-    // Delay before showing loader and disabling input
-    typingTimer    = setTimeout(function () {
-    const original = parseFloat(value);
-
-      if (isNaN(original) || original === 0) {
-        $loader.hide();
-        $input.prop('disabled', false);
-        $feeField.prop('disabled', false);
-        $totalField.prop('disabled', false);
-        return;
-      }
-
-      // Show loader and disable input after 1s of no typing
-      $loader.show();
-      $input.prop('disabled', true);
-
-      // Delay to simulate processing time (optional)
-      setTimeout(function () {
-        const fee   = original * 0.017 + 0.30;
-        const total = (original + fee).toFixed(2);
-
-        $feeField.val(fee.toFixed(2));
-        $feeField.css('opacity', '0.6');
-        $totalField.val(total);
-        $totalField.css('opacity', '0.6');
-
-        $feeContainer.show();
-        $input.prop('disabled', false);
-        $loader.hide();
-        $feeField.prop('disabled', true);
-        $totalField.prop('disabled', true);
-        $container.css('height', '650px');
-        $button.prop('disabled', false).css('opacity', '1'); 
-      }, 1000); // Fee calculation delay
-    }, 1000); // Wait 1s after user stops typing
-  });
-
-  // Sent AJAX request for stripe repayment from a patient
-  var showAlert = true;
-  jQuery(document).on('click', '.stripe-repayment-btn', function(event) {
-
-    if(!showAlert){
-      return;
-    }
-
-    event.preventDefault();
-
-    const $btn          = jQuery(this);
-    const entryId       = $btn.data('id');
-    const action        = $btn.data('action');
-    const pName         = $btn.data('name');
-    const amount        = parseFloat(jQuery('#stripe-amount-input').val());
-    const $loader       = jQuery('#stripe-repayment-loader');
-    const $errorMessage = jQuery('#amount-error-message');
-    const $container    = jQuery('.stripe-repayment-container');
-    const fee           = amount * 0.017 + 0.30;
-    const total         = (amount + fee).toFixed(2);
-
-
-    if (isNaN(amount)) {
-      $errorMessage
-        .addClass('error-visible')
-        .html('<i class="fas fa-exclamation-circle"></i>Please enter the amount.')
-        .show();
-      $container.css('height', '500px');
-      return;
-    }
-
-    if (amount <= 0) {
-      $errorMessage
-        .addClass('error-visible')
-        .html('<i class="fas fa-exclamation-circle"></i>Please enter an amount greater than 0.')
-        .show();
-      $container.css('height', '500px');
-      return;
-    }
-
-    if(amount){
-      swal({
-        title: "",
-        content: {
-          element: "div",
-          attributes: {
-            innerHTML: 
-              `<div style="text-align: center;">
-                <img src= "${ajax_call.homeUrl}/wp-content/uploads/2025/07/Icon-round-Question_mark.svg.png"
-                    width="50px"/>
-                <h3>Appointment Fee</h3>
-                <p>Confirm fee of <b>$${total}</b> (including processing fee) for <b>${pName}</b></p>
-              </div>`
-          }
-        },
-        buttons: {
-          cancel: {
-            text: "Cancel",
-            visible: true,
-            className: "",
-          },
-          confirm: {
-            text: "Confirm Charge",
-            className: "swal-button--confirm-green",
-          }
-        }
-      }).then((willConfirm) => {
-        if (willConfirm) {
-          jQuery.ajax({
-            url: ajax_call.ajaxurl,
-            type: 'POST',
-            data: {
-              entry_id: entryId,
-              action: action,
-              amount: total,
-            },
-            success: function(response) {
-              let result;
-              try {
-                result = JSON.parse(response);
-              } catch (e) {
-                console.error('Invalid jSON response', e);
-                return;
-              }
-
-              if (result?.status?.code) {
-                swal(result.status.message, {
-                  icon: "success",
-                  buttons: false,
-                  timer: 2000
-                });
-                $container.hide();
-              } else {
-                swal("Payment Cancelled", {
-                  icon: "error",
-                  buttons: false,
-                  timer: 2000
-                });
-                $container.hide();
-              }
-            },
-            error: function(xhr, status, error) {
-              swal("An error occurred while processing the payment.", {
-                icon: "error",
-                buttons: false,
-                timer: 2000
-              });
-              console.error('AJAX Error:', error);
-              $container.hide();
-            }
-          });
-        } else {
-          swal("Payment Cancelled", {
-            icon: "error",
-            buttons: false,
-            timer: 2000
-          });
-        }
-      });
-    }
-  });
-
-// main closing bracket
+// main bracket
 });
 
 jQuery(document).on('gform_post_render', function(event, form_id, current_page){

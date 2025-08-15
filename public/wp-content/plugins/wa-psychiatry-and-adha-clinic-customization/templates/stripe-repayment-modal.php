@@ -1,18 +1,4 @@
 <style>
-/* 
-  main#main{
-    z-index: 1;
-  } */
-
-  .fusion-footer-copyright-area{
-    z-index: 0;
-  }
-
-  .wa-modal-content td{
-    padding: 6px 12px 12px 12px !important;
-    overflow: unset;
-  }
-
   .wa-modal-cross{
     float: right;
     font-size: 25px;
@@ -20,55 +6,9 @@
     -webkit-text-stroke: thick;
   }
 
-  .wa-referral-letter{
-    max-width:100%;
-    opacity: 0.5;
-  }
-
-  .ref-letter-width{
-    width: 170px;
-  }
-
-  .wa-modal-content .stripe-width-wrap{
-    min-width: 195px;
-    text-align: left;
-  }
-
-  .wa-modal-content .stripe-table-wrap{
-    min-width: 490px;
-  }
-
-  .stripe-arrow{
-    position: absolute;
-    width: 0;
-    height: 0;
-    border-top: 10px solid transparent;
-    border-bottom: 10px solid transparent;
-    border-left: 10px solid #a6a6a6;
-    left: 540px;
-    transform: translateY(50%);
-  }
-
-  .stripe-details-cross{
-    float: right;
-  }
-  #stripe-payment-form .stripe-input{
-    border:1px solid;
-  }
-  #stripe-payment-form .stripe-payment-button{
-    margin:20px;
-  }
-  .wa-modal-content.stripe-detail{
-    margin-left:690px;
-    margin-top:20px;
-  }
-  #stripe-payment-form .stripe-label{
-    padding-top:30px;
-  }
-
   .stripe-repayment-container{
     position: absolute;
-    left: 410px;
+    left: 380px;
     z-index: 1;
     background-color: white;
     width: 300px;
@@ -115,22 +55,6 @@
     margin-top: 2px;
   }
 
-  .error-visible{
-    color: #CD5C5C; 
-    font-size: 14px; 
-    display: block; 
-    min-height: 18px; 
-    padding: 5px; 
-    background-color: #ffe5e5;
-    margin-bottom: 4px;
-  }
-
-  i.fas.fa-exclamation-circle{
-    font-size: 14px; 
-    color: #CD5C5C; 
-    margin-right: 10px;
-  }
-
   #stripe-repayment-loader {
     display: none;
     position: absolute;
@@ -143,8 +67,6 @@
     width: 30px;
     height: 30px;
     animation: spin 2s linear infinite;
-    /* margin-left: 150px;
-    margin-top: 110px; */
   }
 
   .left-align td {
@@ -169,41 +91,7 @@
     color: white;
     font-weight: 600;
     margin-top: 20px;
-    width: 80% !important;
-  }
-
-  .stripe-repayment-modal{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-  }
-
-  .stripe-modal-content {
-    background: white;
-    padding: 20px 30px;
-    border-radius: 5px;
-    text-align: center;
-    max-width: 400px;
-  }
-
-  .stripe-modal-content button {
-    margin: 10px;
-  }
-
-  div.modal-header {
-    margin-left: 110px;
-  }
-
-  .modal-header .close {
-    margin-right: -55px;
-    margin-top: -26px
+    width: 200px;
   }
 
   .swal-button--confirm-green {
@@ -215,15 +103,13 @@
     z-index: 999999 !important;
   }
 
-
-
   /* input loader */
   .input-with-loader {
     position: relative;
   }
 
   .input-with-loader input {
-    padding-right: 40px; /* leave space for loader */
+    padding-right: 40px;
   }
 
   .input-loader {
@@ -232,7 +118,6 @@
     top: 60%;
     width: 20px;
     height: 20px;
-    /* margin-top: -9px; */
     border: 2px solid #ccc;
     border-top: 2px solid #333;
     border-radius: 50%;
@@ -256,44 +141,51 @@
     -moz-appearance: textfield;
   }
 
-  /* #editCardDetails{
-    padding-left: 270px;
-  } */
+  .edit-icon .new-card-update-btn{
+    width: 165px !important;
+    background-color: #131844;
+    margin-right: 65px !important;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px !important;
+  }
 
-.add-new-card-modal {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  left: 0; 
-  top: 190px;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.5);
-}
-.new-card-content {
-  background: #fff;
-  padding: 20px;
-  width: 60%;
-  margin: 10% auto;
-  border-radius: 5px;
-  position: relative;
-}
-.close-card-modal {
-  position: absolute;
-  top: 10px; right: 15px;
-  font-size: 24px;
-  cursor: pointer;
-}
+  .edit-stripe-card-btn{
+    float: right;
+    width: 0px !important;
+    background-color: white;
+    border: 0px;
+    margin-right: 10px;
+    color: #131844;
+  }
+
+  .card-update-arrow{
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid #131844;
+    left: 402px;
+    transform: translateY(50%);
+    margin-top: 20px !important;
+  }
+  p.no-card-message{
+    margin-top: 50px;
+    width: 292px;
+  }
 
 </style>
 
 <?php
+  $entry_id            = $_POST['entry_id'] ?? null;
+  $entry               = GFAPI::get_entry($entry_id);
+  $payment_method_id   = gform_get_meta($entry_id, 'stripe_payment_id');
+  $lFormFields         = self::$forms['logs_form']['fields'];
+  $p_name              = $entry[$lFormFields['first_name']] ." ". $entry[$lFormFields['last_name']];
+  $allowed_doctors     = ['Dr Varun Sharma', 'Dr Lewis Walker'];
 
-  $entry_id          = $_POST['entry_id'] ?? null;
-  $entry             = GFAPI::get_entry($entry_id);
-  $payment_method_id = gform_get_meta($entry_id, 'stripe_payment_id');
-  $lFormFields       = self::$forms['logs_form']['fields'];
-  $p_name            = $entry[$lFormFields['first_name']] ." ". $entry[$lFormFields['last_name']];
   
   $card_info = [
     'brand'         => gform_get_meta($entry_id, 'brand'),
@@ -304,96 +196,101 @@
 ?>
 
 <!-- Card details section -->
-<div class="stripe-repayment-container">
+<div class="stripe-repayment-container existing-add-update-btn">
   <span class="wa-modal-cross stripe-repayment-cross"> &times; </span>
   <div class="stripe-repayment-arrow"></div>
   <?php $encrypted_id = urlencode($this->encrypt_id($entry_id)); ?>
+
+  <?php if(empty($card_info['brand'])){ ?>
+    <div class="add-edit-card-popup">
+      <p class="rp-card-section">Add/Update Card:</p>
+      <p class="no-card-message"> No card is available for this referral. Please add a new card.</p>
+      <span class="edit-icon" id="editCardDetails" title="Edit">
+        <button type="submit" class="edit-stripe-card-btn new-card-update-btn" data-id="<?php echo $entry_id; ?>" data-action="load_card_modal_callback">Add/Update Card 
+          <i class="fas fa-pen-to-square" style="font-weight:3;"></i>
+        </button>
+      </span> 
+      <div class="wa-modal-overlay add-update-stripe-card-popup" id="waModalOverlay"></div>  
+    </div>
+  <?php }else{ ?>
+
   <div class="repayment-details">
     <p class="rp-card-section">Card Details:</p>
     <span class="edit-icon" id="editCardDetails" title="Edit">
-    <a href="<?php echo home_url('/patient-payment-details/?id='.$encrypted_id); ?>" style="float:right;" target="_blank">
-      <i class="fas fa-pen-to-square"></i>
-    </a>
-    </span>
+      <button type="submit" class="edit-stripe-card-btn" data-id="<?php echo $entry_id; ?>" data-action="load_card_modal_callback">
+        <i class="fas fa-pen-to-square"></i>
+      </button>
+    </span>   
+    <div class="wa-modal-overlay add-update-stripe-card-popup" id="waModalOverlay"></div>
     <table class="table">
       <tbody class="left-align">
-        <?php foreach($card_info as $label => $info){
-          echo
-          "<tr>
-            <td class='font-weight-bold'>".ucwords(str_replace("_", " ", $label))."</td>
-            <td>".ucfirst($info)."</td>
-          </tr>";
+        <?php foreach( $card_info as $label => $info){
+            echo
+            "<tr>
+              <td class='font-weight-bold'>".ucwords(str_replace("_", " ", $label))."</td>
+              <td>".ucfirst($info)."</td>
+            </tr>";
           } 
         ?>
       </tbody>
     </table>
   </div>
-
-  <button id="show-repayment-form" class="btn btn-primary">Pay</button>
+  <?php //if( strtolower($entry[$lFormFields['payment_status']]) === 'paid' && strtolower($entry[$lFormFields['referral_status']]) === 'accepted' && in_array($entry[$lFormFields['dr_name']], $allowed_doctors) && strtolower($entry[$lFormFields['booking_status']]) === 'booked' && strtolower($entry[$lFormFields['card_details']]) === 'yes') { ?>
+    <button id="show-repayment-form" class="btn btn-primary">Pay</button>
+  <?php //} ?>
   <form id="repayment-form" class="mt-3 float-left" method="post" style="display:none;">
     <p class="stripe-rp-section">Appointment Fee:</p>
-    <!-- <div class="row"> -->
-      <!-- <div class="col-lg-12"> -->
-        <div id="payment-form-container">
+      <div id="payment-form-container">
 
-          <div data-argument="Amount" class="form-group"> 
-            <div class="input-with-loader">
-              <?php 
-                echo $this->get_input_field([
-                  'label'       => 'Amount',
-                  'label_class' => 'stripe-amount-label',
-                  'name'        => 'amount',
-                  'type'        => 'number',
-                  'required'    => true,
-                  'id'          => 'stripe-amount-input',
-                  'desc'        => '<span id="amount-error-message"></span>'
-                ]); 
-              ?>
-              <div class="input-loader" id="amount-loader" style="display:none;"></div>
-            </div>
-          </div>   
-
-          <div id="processing-fee-container" style="display: none;">
-            <div data-argument="Processing Fee" class="form-group"> 
-              <?php 
-                echo $this->get_input_field([
-                  'label'       => 'Processing Fee',
-                  // 'value'       => get_user_meta( $uid, '_phone', true ),
-                  'label_class' => 'stripe-amount-label',
-                  'name'        => 'processing_fee',
-                  'type'        => 'number',
-                  'required'    => true,
-                  'id'          => 'stripe-processing-fee',
-                ]); 
-              ?>
-            </div>
-          
-            <div data-argument="Total Amount" class="form-group"> 
-              <?php 
-                echo $this->get_input_field([
-                  'label'       => 'Total Amount',
-                  // 'value'       => get_user_meta( $uid, '_phone', true ),
-                  'label_class' => 'stripe-amount-label',
-                  'name'        => 'total_amount',
-                  'type'        => 'number',
-                  'required'    => true,
-                  'id'          => 'stripe-total-amount',
-                ]); 
-              ?>
-            </div>
+        <div data-argument="Amount" class="form-group"> 
+          <div class="input-with-loader">
+            <?php 
+              echo $this->get_input_field([
+                'label'       => 'Amount',
+                'label_class' => 'stripe-amount-label',
+                'name'        => 'amount',
+                'type'        => 'number',
+                'required'    => true,
+                'id'          => 'stripe-amount-input',
+                'desc'        => '<span id="amount-error-message"></span>'
+              ]); 
+            ?>
+            <div class="input-loader" id="amount-loader" style="display:none;"></div>
           </div>
+        </div>   
 
-          <input name="process_stripe_payment" data-id="<?php echo $_POST['entry_id']; ?>" data-action="process_stripe_repayment" data-name="<?php echo $p_name; ?>" class="btn btn-primary text-uppercase stripe-repayment-btn" value="Pay" type="button">
-          <div id='stripe-repayment-loader'></div>
-
+        <div id="processing-fee-container" style="display: none;">
+          <div data-argument="Processing Fee" class="form-group"> 
+            <?php 
+              echo $this->get_input_field([
+                'label'       => 'Processing Fee',
+                'label_class' => 'stripe-amount-label',
+                'name'        => 'processing_fee',
+                'type'        => 'number',
+                'required'    => true,
+                'id'          => 'stripe-processing-fee',
+              ]); 
+            ?>
+          </div>
+        
+          <div data-argument="Total Amount" class="form-group"> 
+            <?php 
+              echo $this->get_input_field([
+                'label'       => 'Total Amount',
+                'label_class' => 'stripe-amount-label',
+                'name'        => 'total_amount',
+                'type'        => 'number',
+                'required'    => true,
+                'id'          => 'stripe-total-amount',
+              ]); 
+            ?>
+          </div>
         </div>
-      <!-- </div>
-    </div> -->
+
+        <input name="process_stripe_payment" data-id="<?php echo $_POST['entry_id']; ?>" data-action="process_stripe_repayment" data-name="<?php echo $p_name; ?>" class="btn btn-primary text-uppercase stripe-repayment-btn" value="Pay" type="button">
+        <div id='stripe-repayment-loader'></div>
+
+      </div>
   </form>
 </div>
-<script>
-  jQuery(document).on('click', '#editCardDetails', function () {
-    const $container = jQuery('.stripe-repayment-container');
-    $container.hide();
-  });
-</script>
+<?php  } ?>
